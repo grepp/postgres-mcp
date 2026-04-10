@@ -202,6 +202,8 @@ class SqlDriver:
                 if self.conn is None:
                     raise ValueError("Connection not established")
 
+            logger.info("[SQL] %s", query.strip())
+
             # Handle connection pool vs direct connection
             if self.is_pool:
                 # For pools, get a connection from the pool
